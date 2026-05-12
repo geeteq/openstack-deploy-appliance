@@ -1,0 +1,33 @@
+# deploy.sh configuration (shell-sourced)
+
+# Path to the local qcow2 image to upload.
+# The image will be registered in Glance under the basename without extension
+# (e.g. "/srv/images/ubuntu-22.04.qcow2" -> image name "ubuntu-22.04").
+source_image_path=/srv/images/ubuntu-22.04.qcow2
+
+# Comma-separated list of existing security groups to attach.
+security_groups=default
+
+# Flavor name or ID.
+flavor=m1.medium
+
+# Name for the server.
+instance_name=my-vm
+
+# Network name or ID to attach.
+instance_network=private-net
+
+# Availability zone.
+availability_zone=nova
+
+# Boot volume size in GB (volume is created from the image).
+volume_size=20
+
+# Custom image metadata, applied at upload time via `openstack image create --property`.
+# Bash array of KEY=VALUE entries. Add or remove entries as needed.
+image_properties=(
+    hw_disk_bus=scsi
+    hw_firmware_type=uefi
+    hw_scsi_model=virtio-scsi
+    os_type=linux
+)
